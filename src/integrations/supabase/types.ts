@@ -2392,6 +2392,250 @@ export type Database = {
         }
         Relationships: []
       }
+      test_assignments: {
+        Row: {
+          allowed_attempts: number
+          assigned_date: string
+          assigned_to_id: string
+          assigned_to_name: string | null
+          assigned_to_type: string
+          comment: string | null
+          created_at: string
+          due_date: string | null
+          id: string
+          required: boolean
+          retake_allowed: boolean
+          test_id: string
+        }
+        Insert: {
+          allowed_attempts?: number
+          assigned_date?: string
+          assigned_to_id: string
+          assigned_to_name?: string | null
+          assigned_to_type: string
+          comment?: string | null
+          created_at?: string
+          due_date?: string | null
+          id?: string
+          required?: boolean
+          retake_allowed?: boolean
+          test_id: string
+        }
+        Update: {
+          allowed_attempts?: number
+          assigned_date?: string
+          assigned_to_id?: string
+          assigned_to_name?: string | null
+          assigned_to_type?: string
+          comment?: string | null
+          created_at?: string
+          due_date?: string | null
+          id?: string
+          required?: boolean
+          retake_allowed?: boolean
+          test_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "test_assignments_test_id_fkey"
+            columns: ["test_id"]
+            isOneToOne: false
+            referencedRelation: "tests"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      test_attempts: {
+        Row: {
+          assignment_id: string | null
+          attempt_no: number
+          created_at: string
+          duration_minutes: number | null
+          id: string
+          passed: boolean | null
+          percentage: number | null
+          review_comment: string | null
+          reviewed_by: string | null
+          score: number | null
+          started_at: string
+          submitted_at: string | null
+          test_id: string
+          user_id: string | null
+          user_name: string
+        }
+        Insert: {
+          assignment_id?: string | null
+          attempt_no?: number
+          created_at?: string
+          duration_minutes?: number | null
+          id?: string
+          passed?: boolean | null
+          percentage?: number | null
+          review_comment?: string | null
+          reviewed_by?: string | null
+          score?: number | null
+          started_at?: string
+          submitted_at?: string | null
+          test_id: string
+          user_id?: string | null
+          user_name: string
+        }
+        Update: {
+          assignment_id?: string | null
+          attempt_no?: number
+          created_at?: string
+          duration_minutes?: number | null
+          id?: string
+          passed?: boolean | null
+          percentage?: number | null
+          review_comment?: string | null
+          reviewed_by?: string | null
+          score?: number | null
+          started_at?: string
+          submitted_at?: string | null
+          test_id?: string
+          user_id?: string | null
+          user_name?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "test_attempts_assignment_id_fkey"
+            columns: ["assignment_id"]
+            isOneToOne: false
+            referencedRelation: "test_assignments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "test_attempts_test_id_fkey"
+            columns: ["test_id"]
+            isOneToOne: false
+            referencedRelation: "tests"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      test_questions: {
+        Row: {
+          active: boolean
+          category: string | null
+          created_at: string
+          difficulty_level: string
+          explanation: string | null
+          id: string
+          options: Json
+          order_no: number
+          question_text: string
+          question_type: string
+          score_weight: number
+          test_id: string
+        }
+        Insert: {
+          active?: boolean
+          category?: string | null
+          created_at?: string
+          difficulty_level?: string
+          explanation?: string | null
+          id?: string
+          options?: Json
+          order_no?: number
+          question_text: string
+          question_type?: string
+          score_weight?: number
+          test_id: string
+        }
+        Update: {
+          active?: boolean
+          category?: string | null
+          created_at?: string
+          difficulty_level?: string
+          explanation?: string | null
+          id?: string
+          options?: Json
+          order_no?: number
+          question_text?: string
+          question_type?: string
+          score_weight?: number
+          test_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "test_questions_test_id_fkey"
+            columns: ["test_id"]
+            isOneToOne: false
+            referencedRelation: "tests"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      tests: {
+        Row: {
+          active: boolean
+          aircraft_type: string
+          category: string
+          code: string
+          created_at: string
+          created_by: string | null
+          description: string | null
+          id: string
+          language: string
+          max_attempts: number
+          pass_score: number
+          program_id: string | null
+          requires_proctoring: boolean
+          self_study_available: boolean
+          shuffle_answers: boolean
+          shuffle_questions: boolean
+          status: string
+          time_limit_minutes: number
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          active?: boolean
+          aircraft_type?: string
+          category?: string
+          code: string
+          created_at?: string
+          created_by?: string | null
+          description?: string | null
+          id?: string
+          language?: string
+          max_attempts?: number
+          pass_score?: number
+          program_id?: string | null
+          requires_proctoring?: boolean
+          self_study_available?: boolean
+          shuffle_answers?: boolean
+          shuffle_questions?: boolean
+          status?: string
+          time_limit_minutes?: number
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          active?: boolean
+          aircraft_type?: string
+          category?: string
+          code?: string
+          created_at?: string
+          created_by?: string | null
+          description?: string | null
+          id?: string
+          language?: string
+          max_attempts?: number
+          pass_score?: number
+          program_id?: string | null
+          requires_proctoring?: boolean
+          self_study_available?: boolean
+          shuffle_answers?: boolean
+          shuffle_questions?: boolean
+          status?: string
+          time_limit_minutes?: number
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       user_roles: {
         Row: {
           created_at: string

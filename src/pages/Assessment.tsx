@@ -1,6 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { tests, testAttempts } from '@/data/mockData';
+import { useTestsBank } from '@/hooks/useTestsBank';
 import { practicalAssessments, competencyAssessments } from '@/data/assessmentData';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
@@ -21,11 +21,15 @@ const Assessment: React.FC = () => {
   const [filterCategory, setFilterCategory] = useState('');
   const navigate = useNavigate();
 
+  // Tests + attempts now come from Supabase. Practical/competency tabs still
+  // read from mock until Phase 5 (competencies migration).
+  const { tests, attempts: testAttempts, loading: testsLoading } = useTestsBank();
+
   // Detail panels
   const [practicalDetail, setPracticalDetail] = useState<string | null>(null);
   const [compDetail, setCompDetail] = useState<string | null>(null);
 
-  const categories = useMemo(() => [...new Set(tests.map(t => t.category))], []);
+  const categories = useMemo(() => [...new Set(tests.map(t => t.category))], [tests]);
 
   const filteredTests = useMemo(() => {
     return tests.filter(t => {
@@ -33,24 +37,26 @@ const Assessment: React.FC = () => {
       if (filterCategory && t.category !== filterCategory) return false;
       return true;
     });
-  }, [search, filterCategory]);
+  }, [tests, search, filterCategory]);
 
   const filteredAttempts = useMemo(() => {
     return testAttempts.filter(a => {
       if (search && !a.testTitle.toLowerCase().includes(search.toLowerCase()) && !a.userName.toLowerCase().includes(search.toLowerCase())) return false;
       return true;
     }).sort((a, b) => b.startedAt.localeCompare(a.startedAt));
-  }, [search]);
+  }, [testAttempts, search]);
 
   // Stats
   const testStats = useMemo(() => {
     const total = tests.length;
     const published = tests.filter(t => t.status === 'published').length;
     const totalQ = tests.reduce((s, t) => s + t.questionsCount, 0);
-    const avgPass = testAttempts.filter(a => a.passed !== null).length
-      ? Math.round(testAttempts.filter(a => a.passed === true).length / testAttempts.filter(a => a.passed !== null).length * 100) : 0;
+    const reviewed = testAttempts.filter(a => a.passed !== null);
+    const avgPass = reviewed.length
+      ? Math.round(reviewed.filter(a => a.passed === true).length / reviewed.length * 100)
+      : 0;
     return { total, published, totalQ, avgPass };
-  }, []);
+  }, [tests, testAttempts]);
 
   return (
     <div className="p-6 max-w-[1400px] mx-auto animate-fade-in">
@@ -109,7 +115,13 @@ const Assessment: React.FC = () => {
                   </tr>
                 </thead>
                 <tbody>
-                  {filteredTests.map(t => {
+                  {testsLoading && (
+                    <tr><td colSpan={9} className="px-4 py-6 text-center text-muted-foreground text-xs">Загрузка...</td></tr>
+                  )}
+                  {!testsLoading && filteredTests.length === 0 && (
+                    <tr><td colSpan={9} className="px-4 py-6 text-center text-muted-foreground text-xs">Нет тестов</td></tr>
+                  )}
+                  {!testsLoading && filteredTests.map(t => {
                     const attempts = testAttempts.filter(a => a.testId === t.id);
                     const passRate = attempts.length ? Math.round(attempts.filter(a => a.passed).length / attempts.length * 100) : null;
                     return (
@@ -173,7 +185,13 @@ const Assessment: React.FC = () => {
                   </tr>
                 </thead>
                 <tbody>
-                  {filteredAttempts.map(a => (
+                  {testsLoading && (
+                    <tr><td colSpan={7} className="px-4 py-6 text-center text-muted-foreground text-xs">Загрузка...</td></tr>
+                  )}
+                  {!testsLoading && filteredAttempts.length === 0 && (
+                    <tr><td colSpan={7} className="px-4 py-6 text-center text-muted-foreground text-xs">Пока нет попыток</td></tr>
+                  )}
+                  {!testsLoading && filteredAttempts.map(a => (
                     <tr key={a.id} className="border-b border-border last:border-0 hover:bg-muted/20 transition-colors">
                       <td className="px-4 py-3 text-foreground font-medium">{a.userName}</td>
                       <td className="px-4 py-3 text-muted-foreground">{a.testTitle}</td>
