@@ -120,22 +120,29 @@ Effort: 1–2 sessions. Highest behaviour risk (replacing localStorage state).
 
 ---
 
-### Phase 4 — Tests / Assessment ← **START HERE**
-Closes the last mock leak in `qualification-control`.
+### Phase 4 — Tests bank (catalog + attempts) ← **START HERE**
+Closes the last mock leak in `qualification-control` (Assessment.tsx Тесты tab).
 
 Tables:
-- `tests` (id, title, description, topic_id FK?, program_id FK?, duration_min, pass_score, total_questions, active, created_by, created_at)
-- `test_questions` (id, test_id FK, question_text, type, options jsonb, correct_answer, score, order_no)
-- `test_assignments` (id, test_id FK, user_id FK, assigned_at, due_at, status)
-- `test_attempts` (id, test_id FK, user_id FK, started_at, finished_at, score, passed, answers jsonb)
+- `tests` (id, code, title, description, category, program_id FK?, aircraft_type, language, pass_score, time_limit_minutes, max_attempts, shuffle_questions, shuffle_answers, active, self_study_available, requires_proctoring, status, created_by, created_at)
+- `test_questions` (id, test_id FK, question_text, question_type, category, difficulty_level, score_weight, explanation, active, options jsonb, order_no)
+- `test_assignments` (id, test_id FK, assigned_to_type, assigned_to_id, assigned_to_name, assigned_date, due_date, required, allowed_attempts, retake_allowed, comment)
+- `test_attempts` (id, test_id FK, user_id FK→profiles.user_id, assignment_id FK?, started_at, submitted_at, score, percentage, passed, duration_minutes, attempt_no, reviewed_by, review_comment)
 
-Pages migrated:
-- `Assessment.tsx` ← qualification-control fully clean after this
-- `CreateTest.tsx`
-- `CreateExamDocument.tsx`
-- `ExamReport.tsx`, `ExamAnalytics.tsx`
+Pages migrated **in this phase**:
+- `Assessment.tsx` — Тесты tab only. The Практ. оценки and Компетенции tabs read `practicalAssessments`/`competencyAssessments` from `assessmentData.ts` and stay on mock until Phase 5.
 
-Effort: 1–2 sessions.
+**Deferred to later phases** (originally planned here, re-scoped after audit):
+- `CreateTest.tsx` — depends on `programModules` (mock). Move to a Phase 4b once Phase 1 (training catalog) lands.
+- `CreateExamDocument.tsx` / `ExamReport.tsx` / `ExamAnalytics.tsx` — these are about exam-result *documents* (signed PDFs, practical-eval analytics), not the test bank. They get their own phase after Phase 5 (competencies) because their data model is competency-shaped.
+
+Effort: 1 session.
+
+### Phase 4b — Test editor (later, after Phase 1)
+Migrate `CreateTest.tsx` once `program_modules`/`program_topics` are real Supabase tables. Wire up the question editor against `test_questions`.
+
+### Phase 4c — Exam documents (later, after Phase 5)
+Migrate `CreateExamDocument.tsx`, `ExamReport.tsx`, `ExamAnalytics.tsx`. Likely needs a new `exam_documents` table with a signature trail tied to `signature_audit_log` (already exists).
 
 ---
 
