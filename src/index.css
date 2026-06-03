@@ -1,0 +1,392 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,400;1,500;1,600&display=swap');
+
+@layer base {
+  :root,
+  .theme-default {
+    /* Полностью тёмная тема — глубокий тёмно-синий фон */
+    --background: 222 47% 8%;
+    --foreground: 210 30% 96%;
+
+    --card: 222 45% 12%;
+    --card-foreground: 210 30% 96%;
+
+    --popover: 222 45% 12%;
+    --popover-foreground: 210 30% 96%;
+
+    --primary: 217 91% 60%;
+    --primary-foreground: 222 47% 8%;
+
+    --primary-deep: 221 76% 28%;
+
+    --secondary: 222 40% 16%;
+    --secondary-foreground: 210 30% 96%;
+
+    --muted: 222 35% 18%;
+    --muted-foreground: 215 20% 70%;
+
+    --accent: 14 98% 55%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 70% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 222 35% 22%;
+    --input: 222 35% 22%;
+    --ring: 217 91% 60%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 222 50% 6%;
+    --sidebar-foreground: 215 20% 75%;
+    --sidebar-primary: 217 91% 60%;
+    --sidebar-primary-foreground: 222 47% 8%;
+    --sidebar-accent: 222 45% 14%;
+    --sidebar-accent-foreground: 210 30% 96%;
+    --sidebar-border: 222 40% 16%;
+    --sidebar-ring: 217 91% 60%;
+    --sidebar-muted: 215 15% 55%;
+
+    --success: 156 60% 45%;
+    --success-foreground: 0 0% 100%;
+    --warning: 37 91% 60%;
+    --warning-foreground: 0 0% 100%;
+    --info: 210 80% 60%;
+    --info-foreground: 0 0% 100%;
+  }
+
+  /* ===== Emerald (Dark) — палитра из референса #172621 → #4D734C ===== */
+  .theme-emerald {
+    /* #172621 */
+    --background: 165 25% 12%;
+    --foreground: 120 15% 92%;
+
+    /* #2A4038 */
+    --card: 162 20% 21%;
+    --card-foreground: 120 15% 92%;
+
+    --popover: 162 20% 21%;
+    --popover-foreground: 120 15% 92%;
+
+    /* #4D734C */
+    --primary: 118 21% 38%;
+    --primary-foreground: 120 15% 96%;
+    /* #3B593F */
+    --primary-deep: 127 20% 29%;
+
+    /* #3B593F */
+    --secondary: 127 20% 29%;
+    --secondary-foreground: 120 15% 92%;
+
+    --muted: 162 18% 18%;
+    --muted-foreground: 120 12% 70%;
+
+    /* #4D734C */
+    --accent: 118 21% 38%;
+    --accent-foreground: 120 15% 96%;
+
+    --destructive: 0 65% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 162 18% 25%;
+    --input: 162 18% 25%;
+    --ring: 118 21% 45%;
+
+    --radius: 0.75rem;
+
+    /* #0D0D0D */
+    --sidebar-background: 0 0% 5%;
+    --sidebar-foreground: 120 12% 78%;
+    --sidebar-primary: 118 25% 48%;
+    --sidebar-primary-foreground: 0 0% 5%;
+    --sidebar-accent: 165 25% 12%;
+    --sidebar-accent-foreground: 120 15% 92%;
+    --sidebar-border: 162 18% 18%;
+    --sidebar-ring: 118 21% 45%;
+    --sidebar-muted: 120 8% 55%;
+
+    --success: 118 30% 45%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 80% 55%;
+    --warning-foreground: 0 0% 100%;
+    --info: 165 35% 50%;
+    --info-foreground: 0 0% 100%;
+  }
+
+
+  /* Almost black-and-white, huge whitespace, pill buttons, big rounded cards */
+  .theme-centrum,
+  .light-theme {
+    --background: 0 0% 98%;
+    --foreground: 0 0% 7%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 7%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 7%;
+
+    --primary: 0 0% 8%;
+    --primary-foreground: 0 0% 100%;
+    --primary-deep: 0 0% 0%;
+
+    --secondary: 0 0% 96%;
+    --secondary-foreground: 0 0% 7%;
+
+    --muted: 0 0% 95%;
+    --muted-foreground: 0 0% 40%;
+
+    --accent: 0 0% 12%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 72% 45%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 90%;
+    --input: 0 0% 90%;
+    --ring: 0 0% 7%;
+
+    --radius: 1.5rem;
+
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 0 0% 25%;
+    --sidebar-primary: 0 0% 8%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 0 0% 96%;
+    --sidebar-accent-foreground: 0 0% 7%;
+    --sidebar-border: 0 0% 92%;
+    --sidebar-ring: 0 0% 7%;
+    --sidebar-muted: 0 0% 50%;
+
+    --success: 156 50% 38%;
+    --success-foreground: 0 0% 100%;
+    --warning: 30 90% 50%;
+    --warning-foreground: 0 0% 100%;
+    --info: 0 0% 8%;
+    --info-foreground: 0 0% 100%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  .theme-centrum body,
+  .light-theme body {
+    background: hsl(var(--background));
+    background-attachment: fixed;
+    letter-spacing: -0.01em;
+  }
+  .theme-centrum h1, .theme-centrum h2,
+  .light-theme h1, .light-theme h2 {
+    letter-spacing: -0.03em;
+    font-weight: 700;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+}
+
+@layer utilities {
+  .card-shadow {
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.25), 0 4px 12px 0 rgba(0, 0, 0, 0.3);
+  }
+  .card-shadow-hover {
+    box-shadow: 0 4px 16px 0 rgba(0, 0, 0, 0.4), 0 8px 24px 0 rgba(0, 0, 0, 0.4);
+  }
+  .gradient-primary {
+    background: linear-gradient(135deg, hsl(217, 91%, 60%), hsl(221, 76%, 35%));
+  }
+  .sticky-header th {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: hsl(var(--card));
+  }
+}
+
+/* ===== Centrum (Light) overrides — Axion/Ferro minimal mono ===== */
+.theme-centrum *,
+.light-theme * {
+  transition-property: background-color, border-color, color, fill, stroke, box-shadow, transform, opacity;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 250ms;
+}
+
+.theme-centrum .gradient-primary,
+.light-theme .gradient-primary {
+  background: hsl(0 0% 8%);
+}
+
+/* Cards — clean white, big radius, almost no shadow */
+.theme-centrum .card-shadow,
+.light-theme .card-shadow {
+  box-shadow: 0 1px 2px 0 hsl(0 0% 0% / 0.03);
+  border: 1px solid hsl(0 0% 92%);
+}
+.theme-centrum .card-shadow-hover,
+.light-theme .card-shadow-hover {
+  box-shadow: 0 12px 32px -12px hsl(0 0% 0% / 0.12);
+  transform: translateY(-2px);
+  border-color: hsl(0 0% 85%);
+}
+
+.theme-centrum [class*="bg-card"],
+.theme-centrum .bg-card,
+.light-theme [class*="bg-card"],
+.light-theme .bg-card {
+  background: hsl(0 0% 100%);
+  border-color: hsl(0 0% 92%);
+  border-radius: var(--radius);
+}
+
+/* Pill buttons — fully rounded */
+.theme-centrum button:not(.theme-toggle-pill button):not([role="tab"]):not([role="menuitem"]):not([role="checkbox"]):not([role="radio"]),
+.light-theme button:not(.theme-toggle-pill button):not([role="tab"]):not([role="menuitem"]):not([role="checkbox"]):not([role="radio"]) {
+  border-radius: 9999px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+.theme-centrum button:hover:not(:disabled),
+.light-theme button:hover:not(:disabled) {
+  transform: scale(1.02);
+}
+
+/* Allow opt-out of pill rounding (e.g., calendar cells) */
+.theme-centrum button.rounded-none,
+.light-theme button.rounded-none {
+  border-radius: 0 !important;
+}
+.theme-centrum button.rounded-none:hover:not(:disabled),
+.light-theme button.rounded-none:hover:not(:disabled) {
+  transform: none;
+}
+
+/* Primary CTA — solid near-black pill */
+.theme-centrum button.bg-primary,
+.theme-centrum .bg-primary,
+.light-theme button.bg-primary,
+.light-theme .bg-primary {
+  background: hsl(0 0% 8%);
+  color: hsl(0 0% 100%);
+  box-shadow: 0 2px 8px -2px hsl(0 0% 0% / 0.2);
+  border: 1px solid hsl(0 0% 8%);
+}
+.theme-centrum button.bg-primary:hover,
+.theme-centrum .bg-primary:hover,
+.light-theme button.bg-primary:hover,
+.light-theme .bg-primary:hover {
+  background: hsl(0 0% 0%);
+}
+
+/* Accent — same dark pill */
+.theme-centrum button.bg-accent,
+.theme-centrum .bg-accent,
+.light-theme button.bg-accent,
+.light-theme .bg-accent {
+  background: hsl(0 0% 12%);
+  color: hsl(0 0% 100%);
+  border: 1px solid hsl(0 0% 12%);
+  box-shadow: 0 2px 8px -2px hsl(0 0% 0% / 0.18);
+}
+
+/* Secondary / outline pill — white with thin border */
+.theme-centrum button.bg-secondary,
+.theme-centrum .bg-secondary,
+.light-theme button.bg-secondary,
+.light-theme .bg-secondary {
+  background: hsl(0 0% 100%);
+  color: hsl(0 0% 7%);
+  border: 1px solid hsl(0 0% 85%);
+  box-shadow: none;
+}
+
+/* Sidebar — clean white panel */
+.theme-centrum aside.bg-sidebar,
+.light-theme aside.bg-sidebar {
+  background: hsl(0 0% 100%);
+  border-right: 1px solid hsl(0 0% 92%);
+  color: hsl(0 0% 25%);
+}
+.theme-centrum aside.bg-sidebar a,
+.theme-centrum aside.bg-sidebar button,
+.light-theme aside.bg-sidebar a,
+.light-theme aside.bg-sidebar button {
+  color: hsl(0 0% 25%);
+  border-radius: 9999px;
+}
+.theme-centrum aside.bg-sidebar a:hover,
+.light-theme aside.bg-sidebar a:hover {
+  background: hsl(0 0% 96%);
+  color: hsl(0 0% 7%);
+}
+
+/* Top header — clean white, thin divider */
+.theme-centrum header.bg-card,
+.light-theme header.bg-card {
+  background: hsl(0 0% 100% / 0.85);
+  backdrop-filter: saturate(180%) blur(16px);
+  -webkit-backdrop-filter: saturate(180%) blur(16px);
+  border-bottom: 1px solid hsl(0 0% 92%);
+}
+
+/* Inputs — minimal, rounded, thin border */
+.theme-centrum input,
+.theme-centrum select,
+.light-theme input,
+.light-theme select {
+  background: hsl(0 0% 100%) !important;
+  border: 1px solid hsl(0 0% 88%);
+  border-radius: 9999px;
+}
+.theme-centrum textarea,
+.light-theme textarea {
+  background: hsl(0 0% 100%) !important;
+  border: 1px solid hsl(0 0% 88%);
+  border-radius: 1rem;
+}
+
+/* Theme toggle pill */
+.theme-toggle-pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: hsl(var(--muted));
+  border: 1px solid hsl(var(--border));
+  transition: all 0.3s ease;
+}
+.theme-centrum .theme-toggle-pill,
+.light-theme .theme-toggle-pill {
+  background: hsl(0 0% 96%);
+  border-color: hsl(0 0% 90%);
+}
+.theme-toggle-pill button {
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  color: hsl(var(--muted-foreground));
+  transition: all 0.25s ease;
+}
+.theme-toggle-pill button.active {
+  background: hsl(var(--card));
+  color: hsl(var(--primary));
+  box-shadow: 0 2px 6px hsl(0 0% 0% / 0.08);
+}
+.theme-centrum .theme-toggle-pill button.active,
+.light-theme .theme-toggle-pill button.active {
+  background: hsl(0 0% 8%);
+  color: hsl(0 0% 100%);
+  box-shadow: 0 2px 6px hsl(0 0% 0% / 0.2);
+}

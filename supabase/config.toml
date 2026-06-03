@@ -1,0 +1,7 @@
+project_id = "bxvwvdvsdsebsbhjurce"
+
+[functions.set-user-password]
+verify_jwt = false
+
+[functions.seed-demo-users]
+verify_jwt = false

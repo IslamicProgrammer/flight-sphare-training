@@ -1,0 +1,1 @@
+ALTER TABLE public.pilot_documents_boeing ADD COLUMN IF NOT EXISTS id_card_issue_date DATE;
